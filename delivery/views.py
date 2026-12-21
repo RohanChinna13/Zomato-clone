@@ -1,6 +1,7 @@
 
 from django.http import HttpResponse
 from django.shortcuts import render
+from .models import User
 
 # Create your views here.
 def say_hello(request):
@@ -21,12 +22,39 @@ def signup(request):
         email = request.POST.get('email')
         password = request.POST.get('password')
 
+        if User.objects.filter(email=email).exists():
+            return HttpResponse("Email already exists. Please use a different email.")
+
+        user = User(username=username, phone=phone, address=address, email=email, password=password)
+        user.save()
+
+        return render(request, 'signin.html')
+
         #return HttpResponse("Signup Successfull.")
-        return HttpResponse(f"<h3>Signup Successful!</h3><p><strong>Username:</strong> {username}</p><p><strong>Phone:</strong> {phone}</p><p><strong>Address:</strong> {address}</p><p><strong>Email:</strong> {email}</p><p><strong>Password:</strong> {password}</p>")
+        #return HttpResponse("SignUp Successfull data saved")
     
 
     else:
         return HttpResponse("Invalid request method.")
+
+
+def signin(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        try:
+            user = User.objects.get(username=username, password=password)
+            if username == 'admin':
+                return render(request, 'admin.html')
+            else:
+                return render(request, 'customer.html')
+
+
+            #return HttpResponse("SignIn Successful.")
+
+        except User.DoesNotExist:
+            return render(request, 'failed.html')
 
         # Perform any necessary validation or processing here
 
