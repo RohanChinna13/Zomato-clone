@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <h3>Welcome to Savora!</h3>
+
+    <a href="{% url 'open_signup' %}">SIGN UP</a>
+    <a href="{% url 'open_signin' %}">SIGN IN</a>
+
+    
+
+</body>
+</html>
