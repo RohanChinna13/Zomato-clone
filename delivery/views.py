@@ -2,7 +2,7 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 from .models import User
-
+from .models import Restaurant
 # Create your views here.
 def say_hello(request):
     #return HttpResponse('Hello Django!')
@@ -55,6 +55,32 @@ def signin(request):
 
         except User.DoesNotExist:
             return render(request, 'failed.html')
+
+def open_add_restaurant(request):
+    return render(request, 'add_restaurant.html')
+
+def add_restaurant(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        picture = request.POST.get('picture')
+        cuisine = request.POST.get('cuisine')
+        rating = request.POST.get('rating')
+        
+        try:
+            Restaurant.objects.get(name = name)
+            return HttpResponse("Duplicate restaurant!")
+            
+        except:
+            Restaurant.objects.create(
+                name = name,
+                picture = picture,
+                cuisine = cuisine,
+                rating = rating,
+            )
+        return HttpResponse("Successfully Added !")
+        #return render(request, 'admin_home.html')
+
+        
 
         # Perform any necessary validation or processing here
 
