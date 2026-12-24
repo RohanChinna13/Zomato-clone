@@ -1,19 +1,23 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome Page</title>
-    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
-    <h3>Welcome to Savora!</h3>
+    <div class="welcome-card">
+        <h1>Welcome to <span>Savora!</span></h1>
+        <p class="subtitle">Discover delicious meals from your favorite local spots.</p>
 
-    <a href="{% url 'open_signup' %}">SIGN UP</a>
-    <a href="{% url 'open_signin' %}">SIGN IN</a>
-
-    
+        <div class="button-group">
+            <a href="{% url 'open_signup' %}" class="btn btn-signup">SIGN UP</a>
+            <a href="{% url 'open_signin' %}" class="btn btn-signin">SIGN IN</a>
+        </div>
+    </div>
 
 </body>
 </html>
