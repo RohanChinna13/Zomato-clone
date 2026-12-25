@@ -117,6 +117,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+RAZORPAY_KEY_ID = 'rzp_test_UGBJM4bTQutEh7'
+RAZORPAY_KEY_SECRET = 'sBccdwc36vkvmJX54n9H9ELd'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
