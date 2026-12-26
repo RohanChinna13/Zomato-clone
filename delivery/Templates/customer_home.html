@@ -1,14 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Page</title>
+    <title>Customer Page - Savora</title>
+    <link rel="stylesheet" href="{% static 'customer_home.css' %}?v=1">
 </head>
 <body>
-    <h3>Welcome {{username}}!</h3>
 
-    <table border="1">
+    <h3>Welcome <span>{{username}}</span>!</h3>
+
+    <table>
         <thead>
             <tr>
                 <th>Restaurant name</th>
@@ -19,22 +22,23 @@
             </tr>
         </thead>
         <tbody>
-            {%  for r in restaurantList %}
-                <tr>
-                    <td>{{ r.name }}</td>
-                    <td>
-                        <img src="{{ r.picture }}">
-                    </td>
-                    <td>{{ r.cuisine }}</td>
-                    <td>{{ r.rating }}</td>
-                    <td>
-                        <a href="{% url 'view_menu' r.id username %}">
-                            View Menu
-                        </a>
-                    </td>
-                </tr>
+            {% for r in restaurantList %}
+            <tr>
+                <td>{{ r.name }}</td>
+                <td>
+                    <img src="{{ r.picture }}" alt="{{ r.name }}">
+                </td>
+                <td>{{ r.cuisine }}</td>
+                <td>{{ r.rating }}</td>
+                <td>
+                    <a href="{% url 'view_menu' r.id username %}">
+                        View Menu
+                    </a>
+                </td>
+            </tr>
             {% endfor %}
         </tbody>
     </table>
+
 </body>
 </html>

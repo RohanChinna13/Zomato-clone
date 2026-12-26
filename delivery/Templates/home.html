@@ -4,18 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome Page</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <title>Welcome to Savora</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}?v=5">
 </head>
 <body>
-    <div class="welcome-card">
-        <h1>Welcome to <span>Savora!</span></h1>
-        <p class="subtitle">Discover delicious meals from your favorite local spots.</p>
 
-        <div class="button-group">
-            <a href="{% url 'open_signup' %}" class="btn btn-signup">SIGN UP</a>
-            <a href="{% url 'open_signin' %}" class="btn btn-signin">SIGN IN</a>
+    <div class="split-container">
+        <!-- Left Side: 2x2 Food Photos with Soft Edge Fade -->
+        <div class="food-gallery">
+            <div class="food-img img1"></div>
+            <div class="food-img img2"></div>
+            <div class="food-img img3"></div>
+            <div class="food-img img4"></div>
+        </div>
+
+        <!-- Right Side: Balanced Luxury Card Section -->
+        <div class="card-section">
+            <span class="eyebrow">Fine Dining &amp; Delivery</span>
+
+            <div class="welcome-card">
+                <h1>Welcome to <span>Savora!</span></h1>
+                <p class="subtitle">Discover curated meals from your favorite local kitchens, delivered warm to your door.</p>
+
+                <div class="button-group">
+                    <a href="{% url 'open_signup' %}" class="btn btn-signup">SIGN UP</a>
+                    <a href="{% url 'open_signin' %}" class="btn btn-signin">SIGN IN</a>
+                </div>
+            </div>
+
+            <div class="feature-strip">
+                <span>Curated Kitchens</span>
+                <span class="dot">•</span>
+                <span>Fast Delivery</span>
+                <span class="dot">•</span>
+                <span>Live Tracking</span>
+            </div>
         </div>
     </div>
 

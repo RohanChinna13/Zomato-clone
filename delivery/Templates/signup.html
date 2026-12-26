@@ -5,27 +5,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Savora</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'signup.css' %}">
+    <link rel="stylesheet" href="{% static 'signup.css' %}?v=2">
 </head>
 <body>
 
-    <div class="signup-card">
-        <h1>Sign <span>Up</span></h1>
-        <p class="subtitle">Create your account to start ordering.</p>
+    <div class="split-container">
+        <!-- Left Side: 2x2 Food Photos with Soft Edge Fade -->
+        <div class="food-gallery">
+            <div class="food-img img1"></div>
+            <div class="food-img img2"></div>
+            <div class="food-img img3"></div>
+            <div class="food-img img4"></div>
+        </div>
 
-        <form action="{% url 'signup' %}" method="post">
-            {% csrf_token %}
-            <div class="form-group">
-                <input type="text" name="username" placeholder="Username" class="form-input" required>
-                <input type="tel" name="phone" placeholder="Phone Number" class="form-input" required>
-                <input type="text" name="address" placeholder="Address" class="form-input" required>
-                <input type="email" name="email" placeholder="Email" class="form-input" required>
-                <input type="password" name="password" placeholder="Password" class="form-input" required>
+        <!-- Right Side: Sign Up Card Section -->
+        <div class="card-section">
+            <span class="eyebrow">Join Savora</span>
+
+            <div class="signup-card">
+                <h1>Create <span>Account</span></h1>
+                <p class="subtitle">Start discovering curated local kitchens today.</p>
+
+                <form action="{% url 'signup' %}" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" name="username" placeholder="Username" class="form-input" required>
+                        <input type="tel" name="phone" placeholder="Phone Number" class="form-input" required>
+                        <input type="text" name="address" placeholder="Address" class="form-input" required>
+                        <input type="email" name="email" placeholder="Email" class="form-input" required>
+                        <input type="password" name="password" placeholder="Password" class="form-input" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Sign Up</button>
+                </form>
+
+                <p class="switch-link">
+                    Already have an account? <a href="{% url 'open_signin' %}">Sign In</a>
+                </p>
             </div>
 
-            <button type="submit" class="btn-submit">Sign Up</button>
-        </form>
+            <div class="feature-strip">
+                <span>Curated Kitchens</span>
+                <span class="dot">•</span>
+                <span>Fast Delivery</span>
+                <span class="dot">•</span>
+                <span>Live Tracking</span>
+            </div>
+        </div>
     </div>
 
 </body>
